@@ -145,6 +145,7 @@ class NotificationService {
         channelDescription: 'Alarm notifications for medicine reminders',
         importance: Importance.max,
         priority: Priority.max,
+        icon: 'ic_notification',
         playSound: true,
         sound: const UriAndroidNotificationSound('content://settings/system/alarm_alert'),
         enableVibration: true,
@@ -156,7 +157,7 @@ class NotificationService {
         ongoing: true,
         showWhen: true,
         usesChronometer: false,
-        timeoutAfter: 60000, // 60 seconds
+        timeoutAfter: 60000,
         ticker: '⏰ Time to take medicine!',
         styleInformation: BigTextStyleInformation(
           '${medicine.name} – ${medicine.dose}\n\nTap to dismiss this alarm.',
@@ -177,8 +178,7 @@ class NotificationService {
             cancelNotification: false,
           ),
         ],
-        // Make it ring continuously like an alarm
-        additionalFlags: Int32List.fromList([4]), // FLAG_INSISTENT
+        additionalFlags: Int32List.fromList([4]),
       );
 
       final iosDetails = DarwinNotificationDetails(
@@ -283,6 +283,7 @@ class NotificationService {
         channelDescription: 'Alarm notifications for medicine reminders',
         importance: Importance.max,
         priority: Priority.max,
+        icon: 'ic_notification',
         playSound: true,
         sound: const UriAndroidNotificationSound('content://settings/system/alarm_alert'),
         enableVibration: true,
@@ -290,7 +291,7 @@ class NotificationService {
         autoCancel: false,
         ongoing: true,
         timeoutAfter: 30000,
-        additionalFlags: Int32List.fromList([4]), // FLAG_INSISTENT
+        additionalFlags: Int32List.fromList([4]),
       );
 
       final notificationDetails = NotificationDetails(android: androidDetails);
